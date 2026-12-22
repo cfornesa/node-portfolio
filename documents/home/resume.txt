@@ -26,9 +26,11 @@ In Progress: Microsoft Go-To-Market Strategy Professional Certificate; IBM Full-
 - SharePoint
 
 Projects:
-- AugmentrART: An interactive AI art platform built around human creative control and data sovereignty.
-- My Own Making: A problem-discovery tool: a staged AI pipeline turns a founder's context into a saved set of problems, directions, and deliverables with sources.
-- Augment Humankind: Creative AI pieces and experiments on augmenting human creativity with AI.
+- AugmentrART: A live interactive AI art platform on Replit with Postgres and Clerk, built around human creative control and data sovereignty. Slices 1 to 12 are complete and live, and Slice 13 is in progress. AI creation is live under set limits. Subscriptions are designed as Free, $5, and $10 tiers, with the $15 tier designed and not launched.
+- My Own Making: A live problem-discovery tool: a staged AI pipeline turns a founder's context into a saved set of problems, directions, and deliverables with sources. Its bring-your-own-key build is ruled in shape and parked, and has not been built.
+- Augment Humankind: Creative AI pieces and experiments on augmenting human creativity with AI. The augment-humankind-react-node repository is public, and the live site matches the public code.
+- Draftline: The resume and cover letter tailoring tool is live at draftline.cfornesa.com and uses bring-your-own-key. Its output-trust fixes are complete and deployed.
+- Justice Data Viz: In build with six exhibits planned. Slices 0 to 6 of the new build are complete, and the justicedataviz repository is public.
 - AI Resume Agent
 - Hate Speech Detection
 - Algorithmic Bias Policy

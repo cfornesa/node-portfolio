@@ -255,7 +255,7 @@
           </section>
           <section>
             <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What I built</h2>
-            <p>AugmentrART is an interactive AI art platform built around human creative control and data sovereignty. Makers create and run interactive pieces, keep ownership of their work and data, and publish on their own terms. A subscription model with free and paid tiers is designed and in preparation. It is not yet launched.</p>
+            <p>AugmentrART is an interactive AI art platform built around human creative control and data sovereignty. Makers create and run interactive pieces, keep ownership of their work and data, and publish on their own terms. Slices 1 to 12 are complete and live at augmentrart.com. Slice 13, the viewing surface redesign, is in progress. AI creation is live. Artists create and edit pieces with AI under set limits. Subscriptions are designed as Free, $5, and $10 tiers. The $15 tier is designed and not launched.</p>
           </section>
           <figure class="brutal-border p-3 bg-surface w-full">
             <img class="block w-full h-auto" src="/assets/turning-forms.jpg" alt="Turning Forms, a 3D piece on AugmentrART, showing a yellow cone, a teal cube, and a coral sphere on a pale stage.">
@@ -265,7 +265,7 @@
             <details class="brutal-border p-4 bg-surface">
               <summary class="text-2xl font-black uppercase tracking-tight text-on-surface cursor-pointer">Architecture</summary>
               <img class="block w-full max-w-[520px] h-auto mt-4" src="/assets/augmentrart-architecture.svg" alt="The visitor's browser loads the app from Appwrite Sites. TablesDB holds the pieces, profiles, and run records. Functions run the server work and call Mistral AI, which helps makers build interactive worlds that people can step into. Stripe subscriptions are designed and not yet launched.">
-              <p class="mt-4">The platform runs on Appwrite as its only backend: Sites serves the app, TablesDB holds the data, and Functions carry the server work. Each AI run writes a diagnostics record, so I can read what a run did after the fact. Pieces render in the visitor's browser, in three.js for 3D scenes and p5 for 2D scenes, so a published piece runs on the reader's machine and not on a render server. Mistral models do the AI work inside the runs, and Stripe is the chosen payment provider, with the subscription tiers designed and in preparation, not yet launched.</p>
+              <p class="mt-4">The current app runs as one TypeScript app on Replit with a Postgres database. Clerk holds accounts and sign-in. A piece is HTML, CSS, and JavaScript plus metadata. It runs in a sandboxed frame in the visitor browser. Versions are saved as new rows. Old version content is never edited in place. AI creation is live. Mistral is the first provider. The system is provider and model agnostic by design. One run creates or edits one piece part at a time. The limit is 10 runs per artist and 50 runs app wide in 24 hours.</p>
             </details>
             <details class="brutal-border p-4 bg-surface">
               <summary class="text-2xl font-black uppercase tracking-tight text-on-surface cursor-pointer">Design and taste</summary>
@@ -278,7 +278,7 @@
           </section>
           <section>
             <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">Stack</h2>
-            <p>TypeScript, Appwrite (Sites, TablesDB, and Functions), Mistral AI, Stripe subscriptions.</p>
+            <p>TypeScript, Replit, Postgres, Clerk, Mistral AI. Pieces run in the browser with Three.js, A-Frame, SVG, p5.js, and c2.js.</p>
           </section>
           <section>
             <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">My role</h2>
@@ -293,6 +293,7 @@
               <path d="M7 17 17 7"></path>
             </svg>
           </a>
+          <a href="https://github.com/cfornesa/augmentrart-app" target="_blank" rel="noopener" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">View the code on GitHub</a>
         </div>
       </div>
     </section>
