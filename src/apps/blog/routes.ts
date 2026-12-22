@@ -83,10 +83,94 @@ function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
 }
 
-export function renderLatestPostSection(posts: BlogPost[]): string {
-  const post = posts[0];
-  if (!post) return '';
-  return `<section class="px-6 md:px-12 py-20" aria-labelledby="latest-working-log-heading"><div class="max-w-7xl mx-auto"><h2 class="text-4xl font-black mb-8" id="latest-working-log-heading">Latest from the Working Log</h2><article class="p-6 border border-outline/25 rounded-2xl bg-surface-container"><h3 class="text-2xl font-black mb-2"><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></h3><p class="text-xs text-on-surface-variant mb-4">${escapeHtml(post.date)}</p><p>${escapeHtml(post.excerpt.slice(0, 200))}</p><p class="text-xs text-on-surface-variant mt-4 mb-2">From the Working Log blog</p><a class="text-xs font-black uppercase tracking-widest" href="${escapeHtml(post.url)}">Read on the blog</a></article><p class="mt-6"><a class="font-bold underline" href="/blog">All entries</a></p></div></section>`;
+export function renderWorkingLogRotator(posts: BlogPost[]): string {
+  const latest = posts.slice(0, 5);
+  if (!latest.length) return '';
+
+  const slides = latest.map((post, index) => `<article data-slide${index ? ' hidden' : ''} class="p-6 border border-outline/25 rounded-2xl bg-surface-container">
+    <h3 class="text-2xl md:text-3xl font-black mb-2"><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></h3>
+    <p class="text-xs text-on-surface-variant mb-4">${escapeHtml(post.date)}</p>
+    <p class="text-base md:text-lg">${escapeHtml(post.excerpt.slice(0, 200))}</p>
+    <p class="text-xs text-on-surface-variant mt-4 mb-2">From the Working Log blog</p>
+    <a class="text-xs font-black uppercase tracking-widest" href="${escapeHtml(post.url)}">Read on the blog</a>
+  </article>`).join('\n');
+
+  const controls = latest.length > 1 ? `<div class="flex flex-wrap items-center gap-4 mt-6">
+    <button type="button" data-previous>Previous post</button>
+    <button type="button" data-next>Next post</button>
+    <button type="button" data-toggle>Pause rotation</button>
+    <span data-position>1 of ${latest.length}</span>
+    ${latest.map((post, index) => `<button type="button" data-dot aria-label="Go to post ${index + 1}: ${escapeHtml(post.title)}"${index ? '' : ' aria-current="true"'}>●</button>`).join('')}
+    <a class="font-bold underline" href="/blog">All entries</a>
+  </div>` : '<p class="mt-6"><a class="font-bold underline" href="/blog">All entries</a></p>';
+
+  // The site uses a precompiled stylesheet. Supply the responsive utilities
+  // and border color that are absent from that stylesheet for this section.
+  return `<section data-working-log class="px-6 md:px-12 py-12 md:py-16" aria-roledescription="carousel" aria-label="Latest Working Log posts">
+  <style>
+    [data-working-log]{overflow-wrap:anywhere}
+    [data-working-log] [data-slides]{min-height:31rem}
+    [data-working-log] [data-slide]{min-height:inherit;border-color:color-mix(in srgb, var(--color-outline, currentColor) 25%, transparent)}
+    [data-working-log] button{border:1px solid currentColor;border-radius:.5rem;padding:.5rem 1rem}
+    [data-working-log] [data-dot]{padding:.5rem;opacity:.55}
+    [data-working-log] [aria-current="true"]{opacity:1;outline:2px solid currentColor}
+    @media(min-width:48rem){
+      [data-working-log]{padding-block:4rem}
+      [data-working-log] h2{font-size:2.25rem;line-height:2.5rem}
+      [data-working-log] h3{font-size:1.875rem;line-height:2.25rem}
+      [data-working-log] [data-slides]{min-height:19rem}
+    }
+  </style>
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-black mb-8">From the Working Log</h2>
+    <div data-slides>${slides}</div>
+    ${controls}
+  </div>${latest.length > 1 ? `
+  <script>
+  (() => {
+    const section = document.currentScript.closest('[data-working-log]');
+    const slides = [...section.querySelectorAll('[data-slide]')];
+    const dots = [...section.querySelectorAll('[data-dot]')];
+    const position = section.querySelector('[data-position]');
+    const toggle = section.querySelector('[data-toggle]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0, timer, paused = false, hovering = false, focused = false;
+    function schedule() {
+      clearInterval(timer);
+      if (!paused && !hovering && !focused && !document.hidden && !motion.matches) {
+        timer = setInterval(() => show(index + 1), 6000);
+      }
+    }
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.hidden = i !== index; });
+      dots.forEach((dot, i) => {
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      position.textContent = (index + 1) + ' of ' + slides.length;
+    }
+    function move(next) { show(next); schedule(); }
+    section.querySelector('[data-previous]').addEventListener('click', () => move(index - 1));
+    section.querySelector('[data-next]').addEventListener('click', () => move(index + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => move(i)));
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      toggle.textContent = paused ? 'Resume rotation' : 'Pause rotation';
+      schedule();
+    });
+    section.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+    section.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+    section.addEventListener('focusin', () => { focused = true; schedule(); });
+    section.addEventListener('focusout', (event) => {
+      if (!section.contains(event.relatedTarget)) { focused = false; schedule(); }
+    });
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', schedule);
+    schedule();
+  })();
+  </script>` : ''}
+  </section>`;
 }
 
 function renderPage(posts: BlogPost[]): string {

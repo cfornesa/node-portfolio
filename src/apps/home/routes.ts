@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
 import { handleHomeChat, homeRag } from './home';
-import { loadBlogPosts, renderLatestPostSection } from '../blog/routes';
+import { loadBlogPosts, renderWorkingLogRotator } from '../blog/routes';
 
 const chatSchema = z.object({
   message: z.string().min(1),
@@ -15,8 +15,9 @@ export const homeRouter = Router();
 
 homeRouter.get('/', async (_req, res) => {
   const page = await readFile('public/index.html', 'utf8');
-  const latestSection = renderLatestPostSection(await loadBlogPosts());
-  res.type('html').status(200).send(page.replace('<section\n      id="contact"', `${latestSection}\n    <section\n      id="contact"`));
+  const workingLog = renderWorkingLogRotator(await loadBlogPosts());
+  const marquee = '<div class="bg-primary py-4 overflow-hidden border-y-4 border-on-background">';
+  res.type('html').status(200).send(page.replace(marquee, `${workingLog}\n    ${marquee}`));
 });
 
 homeRouter.post('/chat', async (req, res) => {
