@@ -1,0 +1,28 @@
+# Christopher Fornesa
+
+> Christopher Fornesa is an AI, data, and analytics professional in Sugar Land, Texas. He designs, directs, and verifies applications built with AI and ships them to production. Six applications are live. Before this he spent five years in enterprise data at Chevron and earned a Master's in Data Science at Boston University. He is aiming at Forward Deployed Engineer and AI Engineer roles.
+
+## Portfolio
+
+- [AugmentrART](https://cfornesa.com/portfolio/augmentrart/): Live platform where artists publish interactive AI pieces and keep control of their work.
+- [Slop Resurrector](https://cfornesa.com/portfolio/slop-resurrector/): Local tool that checks AI-written code against its owner's stated intent and teaches as it goes.
+- [My Own Making](https://cfornesa.com/portfolio/my-own-making/): Founder problem-discovery tool; a short set of real problems matched to the person, each with a first step under two hours.
+- [Justice Data Viz](https://cfornesa.com/portfolio/justicedataviz/): Exhibits built from public records on policing and prisons, explored one record at a time. New build in progress.
+- [Augment Humankind](https://cfornesa.com/portfolio/augment-humankind/): Live site of small interactive AI artworks; the person chooses and judges, the computer does the heavy work.
+- [Draftline](https://cfornesa.com/portfolio/draftline/): Resume and cover letter tailoring for one job post, using only facts from the person's own record.
+
+## Proof pages
+
+- [AugmentrART proof page (PDF)](https://cfornesa.com/portfolio/augmentrart/proof-page-augmentrart.pdf)
+- [Slop Resurrector proof page (PDF)](https://cfornesa.com/portfolio/slop-resurrector/proof-page-slop-resurrector.pdf)
+- [My Own Making proof page (PDF)](https://cfornesa.com/portfolio/my-own-making/proof-page-my-own-making.pdf)
+- [Justice Data Viz proof page (PDF)](https://cfornesa.com/portfolio/justicedataviz/proof-page-justice-data-viz.pdf)
+- [Augment Humankind proof page (PDF)](https://cfornesa.com/portfolio/augment-humankind/proof-page-augment-humankind.pdf)
+- [Draftline proof page (PDF)](https://cfornesa.com/portfolio/draftline/proof-page-draftline.pdf)
+
+## About and contact
+
+- [About](https://cfornesa.com/about/): Background, method, and the full record.
+- [Working log](https://blog.cfornesa.com): The weekly public record of the work.
+- [GitHub](https://github.com/cfornesa): The code behind the projects.
+- [LinkedIn](https://www.linkedin.com/in/cfornesa): Profile and contact.

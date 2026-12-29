@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Slop Resurrector | Chris Fornesa Portfolio</title>
-    <meta name="description" content="Slop Resurrector: a local tool that teaches people who build with AI to judge the code it writes." />
+    <meta name="description" content="Slop Resurrector is a local tool that checks AI-written code against its owner's stated intent and teaches as it goes. Built and released by Christopher Fornesa." />
     <meta name="keywords" content="Chris Fornesa, Portfolio, AI, Creative Technology" />
     <meta property="og:title" content="Slop Resurrector | Chris Fornesa Portfolio" />
     <meta property="og:description" content="Slop Resurrector: a local tool that teaches people who build with AI to judge the code it writes." />
@@ -40,6 +40,17 @@
         text-align: center;
       }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Slop Resurrector",
+  "url": "https://cfornesa.com/portfolio/slop-resurrector/",
+  "author": {
+    "@id": "https://cfornesa.com/about/#christopher-fornesa"
+  }
+}
+    </script>
   </head>
   <body>
     <div id="root">
@@ -251,32 +262,39 @@
         <p class="text-on-surface-variant text-xs mb-10 uppercase tracking-widest">Local · Not yet released</p>
 
         <div class="space-y-6 text-on-surface-variant text-lg leading-relaxed mb-12 max-w-3xl">
+          <p>Slop Resurrector is a local tool that checks AI-written code against what its owner said they wanted, shows each problem one at a time, and teaches in plain words as it goes. Nothing leaves the user's computer. Christopher Fornesa built it and passed it through a public release gate on December 25, 2026.</p>
           <p>A local tool that teaches people who build with AI to judge the code it writes.</p>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">The problem</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What problem does it solve?</h2>
             <p>AI tools write code faster than the people who direct them can judge it. A person can ship a working app and still not know whether the code is sound, or why.</p>
           </section>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What I built</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What did I build?</h2>
             <p>Slop Resurrector runs a real codebase through a set of intent checks. It compares what the code says it does against what it actually does. The player walks the findings one at a time in a local web dashboard. The player confirms or disputes each finding and reads a short lesson tied to that kind of finding. Progress is the alignment between intent and implementation, and the formulas stand in the open.</p>
           </section>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">Stack</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What is it built with?</h2>
             <p>TypeScript, Node.js, a command line tool, and a local web dashboard. It makes no network calls. The code never leaves the player's machine.</p>
           </section>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">My role</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What was my role?</h2>
             <p>I designed and directed Slop Resurrector. It was built with agentic coding tools under my direction: architecture, sequencing, and acceptance were mine.</p>
             <p class="mt-6">Built with Claude Code and Codex.</p>
             <p class="mt-6">The descriptions on this page were generated with Meta Muse AI. Christopher reviewed them and applied his informed judgment to decide the final text, as he did for the application itself.</p>
             <p class="mt-6">The release-gate merge, December 25, 2026: <a href="https://github.com/cfornesa/slop-resurrector/commit/3c2cdbffae6b04c67b09074f53290ca792d66c87" class="text-primary underline">3c2cdbff</a>.</p>
+          </section>
+          <section>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">How did I verify it?</h2>
+            <p>The release suite stands at 174 tests: 173 passed, none failed, one skipped. The tool was also proven from a clean copy of the code, the way a stranger would take it. A six-part release gate covered secrets, history, and the public face before the repository opened on December 25, 2026. Continuous checks were added on December 29, 2026.</p>
+            <div class="flex flex-wrap gap-4 mt-6">
+              <a href="proof-page-slop-resurrector.pdf" target="_blank" rel="noopener" data-proof-project="Slop Resurrector" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">Proof page (PDF)</a>
+            </div>
           </section>
         </div>
 
         <div class="flex flex-wrap gap-4 mb-8">
           <a href="https://github.com/cfornesa/slop-resurrector" target="_blank" rel="noopener" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">View the code on GitHub
           </a>
-          <a href="proof-page-slop-resurrector.pdf" target="_blank" rel="noopener" data-proof-project="Slop Resurrector" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">Proof page (PDF)</a>
         </div>
       </div>
     </section>
