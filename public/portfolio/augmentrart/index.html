@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AugmentrART | Chris Fornesa Portfolio</title>
-    <meta name="description" content="AugmentrART: an interactive AI art platform built around human creative control and data sovereignty, by Chris Fornesa." />
+    <meta name="description" content="AugmentrART is a live platform where artists publish interactive AI pieces and keep control of their work. Designed, directed, and verified by Christopher Fornesa." />
     <meta name="keywords" content="Chris Fornesa, Portfolio, AI, Creative Technology" />
     <meta property="og:title" content="AugmentrART | Chris Fornesa Portfolio" />
-    <meta property="og:description" content="AugmentrART: an interactive AI art platform built around human creative control and data sovereignty, by Chris Fornesa." />
+    <meta property="og:description" content="AugmentrART is a live platform where artists publish interactive AI pieces and keep control of their work. Designed, directed, and verified by Christopher Fornesa." />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://cfornesa.com/portfolio/augmentrart/" />
     <script>
@@ -45,6 +45,17 @@
         }
       }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "AugmentrART",
+  "url": "https://cfornesa.com/portfolio/augmentrart/",
+  "author": {
+    "@id": "https://cfornesa.com/about/#christopher-fornesa"
+  }
+}
+    </script>
   </head>
   <body>
     <div id="root">
@@ -255,12 +266,13 @@
         <h1 class="text-5xl md:text-6xl font-sans font-black tracking-tighter leading-[0.95] mb-10 uppercase text-primary -skew-x-3">AugmentrART</h1>
 
         <div class="space-y-6 text-on-surface-variant text-lg leading-relaxed mb-12 max-w-3xl">
+          <p>AugmentrART is a live website where artists make and publish interactive pieces that run in a browser, keeping control of their work instead of handing it to the platform. Christopher Fornesa designed, directed, and verified its build across 17 slices. It runs on Replit with Postgres and Clerk, at augmentrart.com.</p>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">The problem</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What problem does it solve?</h2>
             <p>Most AI art tools take control away from the artist. The platform holds the work, the data, and the terms. The artist gets output, not ownership.</p>
           </section>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What I built</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What did I build?</h2>
             <p>AugmentrART is an interactive AI art platform built around human creative control and data sovereignty. Makers create and run interactive pieces, keep ownership of their work and data, and publish on their own terms. Slices 1 to 16 are complete and live at augmentrart.com. Slice 17, photo pieces, is in progress, and the first photo piece is published. AI creation is live. Artists create and edit pieces with AI under set limits. Subscriptions are designed as Free, $5, and $10 tiers. The $15 tier is designed and not launched.</p>
           </section>
           <figure class="brutal-border p-3 bg-surface w-full">
@@ -283,15 +295,22 @@
             </details>
           </section>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">Stack</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What is it built with?</h2>
             <p>TypeScript, Replit, Postgres, Clerk, Mistral AI. Pieces run in the browser with Three.js, A-Frame, SVG, p5.js, and c2.js.</p>
           </section>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">My role</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What was my role?</h2>
             <p>I designed and directed AugmentrART. It was built with agentic coding tools under my direction: architecture, sequencing, and acceptance were mine.</p>
             <p class="mt-6">Built with Claude Code, Codex, and Antigravity, with OpenCode Go on review. Mistral AI powers the in-app generation.</p>
             <p class="mt-6">The descriptions on this page were generated with Meta Muse AI. Christopher reviewed them and applied his informed judgment to decide the final text, as he did for the application itself.</p>
             <p class="mt-6">Latest build state: <a href="https://github.com/cfornesa/augmentrart-app/commit/b10d9a1b" class="text-primary underline">b10d9a1b</a>, the slice 17 photo creation repairs merge.</p>
+          </section>
+          <section>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">How did I verify it?</h2>
+            <p>The build ran in slices, and each slice closed only after its checks passed. The suite stands at 520 tests passing with none failed. GitHub Actions runs the tests and the type check on every push and pull request, each run on a fresh database. The live site at augmentrart.com runs the same code this record describes.</p>
+            <div class="flex flex-wrap gap-4 mt-6">
+              <a href="proof-page-augmentrart.pdf" target="_blank" rel="noopener" data-proof-project="AugmentrART" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">Proof page (PDF)</a>
+            </div>
           </section>
         </div>
 
@@ -303,7 +322,6 @@
             </svg>
           </a>
           <a href="https://github.com/cfornesa/augmentrart-app" target="_blank" rel="noopener" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">View the code on GitHub</a>
-          <a href="proof-page-augmentrart.pdf" target="_blank" rel="noopener" data-proof-project="AugmentrART" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">Proof page (PDF)</a>
         </div>
       </div>
     </section>

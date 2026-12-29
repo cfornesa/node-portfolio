@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Augment Humankind | Chris Fornesa Portfolio</title>
-    <meta name="description" content="Augment Humankind: AI-empowered creative exploration. A local-first content system for building interactive experiences and new realities." />
+    <meta name="description" content="Augment Humankind is a live site of small interactive AI artworks where the person chooses and judges, and the computer does the heavy work. By Christopher Fornesa." />
     <meta name="keywords" content="Chris Fornesa, Portfolio, AI, Creative Technology" />
     <meta property="og:title" content="Augment Humankind | Chris Fornesa Portfolio" />
-    <meta property="og:description" content="Augment Humankind: AI-empowered creative exploration. A local-first content system for building interactive experiences and new realities." />
+    <meta property="og:description" content="Augment Humankind is a live site of small interactive AI artworks where the person chooses and judges, and the computer does the heavy work. By Christopher Fornesa." />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://cfornesa.com/portfolio/augment-humankind/" />
     <script>
@@ -40,6 +40,17 @@
         text-align: center;
       }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Augment Humankind",
+  "url": "https://cfornesa.com/portfolio/augment-humankind/",
+  "author": {
+    "@id": "https://cfornesa.com/about/#christopher-fornesa"
+  }
+}
+    </script>
   </head>
   <body>
     <div id="root">
@@ -250,12 +261,13 @@
         <h1 class="text-5xl md:text-6xl font-sans font-black tracking-tighter leading-[0.95] mb-10 uppercase text-primary -skew-x-3">Augment Humankind</h1>
 
         <div class="space-y-6 text-on-surface-variant text-lg leading-relaxed mb-12 max-w-3xl">
+          <p>Augment Humankind is a live site of small interactive artworks that run in a browser. A person chooses what to make and judges the result; the computer does the heavy work in between. No install, and nothing is asked of the visitor. The live site runs PHP, and Christopher Fornesa built it.</p>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">The problem</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What problem does it solve?</h2>
             <p>Public talk about AI centers on replacement. Less work shows AI used as a material for human creativity, under human direction.</p>
           </section>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What I built</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What did I build?</h2>
             <p>Augment Humankind is an AI-empowered creative exploration project. It is a local-first content system for building interactive experiences and new realities. It holds interactive pieces that explore human and AI creativity together, with the human as author and the AI as instrument. The code repository is public, and the live site matches the public code.</p>
           </section>
           <figure class="brutal-border p-3 bg-surface max-w-[360px]">
@@ -268,7 +280,7 @@
             <details class="brutal-border p-4 bg-surface">
               <summary class="text-2xl font-black uppercase tracking-tight text-on-surface cursor-pointer">Architecture</summary>
               <img class="block w-full max-w-[520px] h-auto mt-4" src="/assets/augment-humankind-architecture.svg" alt="The creator directs each piece by prompt. Wrong pieces are regenerated and close pieces get targeted changes, until a piece is right. Finished pieces are shown standalone on their own pages, in galleries as sections a visitor browses, and in collections as a Three.js wall, where the visitor sees them.">
-              <p class="mt-4">The site is a static build with no backend, no account system, and no database. TypeScript and React compile through Vite into plain files, Replit serves them, and each piece runs in the visitor's browser. The immersive pieces use A-Frame, so a scene loads as a web page and needs no install and no app store. A piece is a page, and visiting it asks nothing of the visitor.</p>
+              <p class="mt-4">The live site at augmenthumankind.com runs the PHP application in the cfornesa/augment-humankind repository, and each piece runs in the visitor's browser. A React and TypeScript rebuild exists in the cfornesa/augment-humankind-react-node repository. It is not what serves the live site.</p>
             </details>
             <details class="brutal-border p-4 bg-surface">
               <summary class="text-2xl font-black uppercase tracking-tight text-on-surface cursor-pointer">Design and taste</summary>
@@ -280,15 +292,22 @@
             </details>
           </section>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">Stack</h2>
-            <p>TypeScript, React, and Node.js, built with Vite, deployed on Replit. The pieces run in the browser.</p>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What is it built with?</h2>
+            <p>The live site at augmenthumankind.com runs the PHP application in the cfornesa/augment-humankind repository. The pieces run in the browser. A React and TypeScript rebuild exists in the cfornesa/augment-humankind-react-node repository; it is not what serves the live site.</p>
           </section>
           <section>
-            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">My role</h2>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">What was my role?</h2>
             <p>I designed and directed Augment Humankind. The pieces were built with agentic coding tools under my direction.</p>
             <p class="mt-6">Built with Claude Code.</p>
             <p class="mt-6">The descriptions on this page were generated with Meta Muse AI. Christopher reviewed them and applied his informed judgment to decide the final text, as he did for the application itself.</p>
             <p class="mt-6">Latest state: <a href="https://github.com/cfornesa/augment-humankind/commit/975c998f" class="text-primary underline">975c998f</a>, the Cleanup Pass B merge.</p>
+          </section>
+          <section>
+            <h2 class="text-2xl font-black uppercase tracking-tight text-on-surface mb-3">How did I verify it?</h2>
+            <p>The live site is the check. It runs in the open at augmenthumankind.com, and its record names one significant commit, verified live. No test count exists in its record. Its proof page states the live build plainly: the site runs PHP.</p>
+            <div class="flex flex-wrap gap-4 mt-6">
+              <a href="proof-page-augment-humankind.pdf" target="_blank" rel="noopener" data-proof-project="Augment Humankind" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">Proof page (PDF)</a>
+            </div>
           </section>
         </div>
 
@@ -299,8 +318,7 @@
               <path d="M7 17 17 7"></path>
             </svg>
           </a>
-          <a href="https://github.com/cfornesa/augment-humankind-react-node" target="_blank" rel="noopener" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">View the code on GitHub</a>
-          <a href="proof-page-augment-humankind.pdf" target="_blank" rel="noopener" data-proof-project="Augment Humankind" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">Proof page (PDF)</a>
+          <a href="https://github.com/cfornesa/augment-humankind" target="_blank" rel="noopener" class="brutal-border bg-surface text-on-surface font-black px-6 py-3 flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-tighter text-sm">View the code on GitHub</a>
         </div>
       </div>
     </section>
