@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* -------------------------------------------------------------------------- */
     // Same shell as the resume modal, built on first open from the clicked link.
     // Without script, the link still opens the PDF.
-    const buildProofModal = (pdfUrl, projectName) => {
+    const buildProofModal = (pdfUrl, title) => {
         const icon = (size, paths) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
         const lens = '<circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="8" x2="14" y1="11" y2="11"></line>';
 
@@ -344,7 +344,6 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
-        const title = `Proof Page — ${projectName}`;
         modal.querySelector('[data-proof-title]').textContent = title;
         const pdf = modal.querySelector('object');
         pdf.title = title;
@@ -386,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Leave "open in new tab" clicks to the browser.
             if (e.metaKey || e.ctrlKey || e.shiftKey) return;
             e.preventDefault();
-            modal = modal || buildProofModal(link.href, link.dataset.proofProject);
+            modal = modal || buildProofModal(link.href, link.dataset.proofTitle || `Proof Page — ${link.dataset.proofProject}`);
             modal.classList.remove('hidden');
         });
     });
