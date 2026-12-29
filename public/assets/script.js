@@ -307,4 +307,87 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    /* -------------------------------------------------------------------------- */
+    /* Proof PDF Viewer Logic                                                     */
+    /* -------------------------------------------------------------------------- */
+    // Same shell as the resume modal, built on first open from the clicked link.
+    // Without script, the link still opens the PDF.
+    const buildProofModal = (pdfUrl, projectName) => {
+        const icon = (size, paths) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+        const lens = '<circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="8" x2="14" y1="11" y2="11"></line>';
+
+        const modal = document.createElement('div');
+        modal.id = 'proof-modal';
+        modal.className = 'fixed inset-0 z-[1200] bg-black/90 backdrop-blur-md flex items-center justify-center p-0 md:p-4 lg:p-8 hidden';
+        modal.innerHTML = `
+            <div class="w-full max-w-6xl h-full md:h-auto md:max-h-[calc(100vh-2rem)] lg:max-h-[90vh] bg-surface-container md:rounded-2xl rounded-none overflow-hidden flex flex-col shadow-2xl border border-outline-variant/20">
+                <div class="p-4 border-b border-outline-variant/10 flex justify-between items-center gap-2 relative">
+                    <h3 class="font-bold flex items-center gap-2">
+                        <span class="text-primary shrink-0">${icon(20, '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle>')}</span>
+                        <span data-proof-title></span>
+                    </h3>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" data-proof-zoom="-10" class="p-2 hover:bg-white/5 rounded-lg shrink-0" title="Zoom Out">${icon(20, lens)}</button>
+                        <span data-proof-level class="text-xs font-mono w-12 text-center shrink-0"></span>
+                        <button type="button" data-proof-zoom="10" class="p-2 hover:bg-white/5 rounded-lg shrink-0" title="Zoom In">${icon(20, lens + '<line x1="11" x2="11" y1="8" y2="14"></line>')}</button>
+                        <button type="button" data-proof-close class="p-2 hover:bg-white/10 rounded-lg shrink-0" title="Close">${icon(28, '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>')}</button>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-auto p-4 md:p-16 bg-surface-container-lowest">
+                    <div data-proof-page style="margin: 0 auto">
+                        <object type="application/pdf" class="w-full bg-white shadow-2xl" style="display: block; aspect-ratio: 612 / 792">
+                            <p class="p-4 text-center text-black">This browser cannot show the PDF here. <a class="text-primary" target="_blank" rel="noopener">Open the PDF</a></p>
+                        </object>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const title = `Proof Page — ${projectName}`;
+        modal.querySelector('[data-proof-title]').textContent = title;
+        const pdf = modal.querySelector('object');
+        pdf.title = title;
+        pdf.data = `${pdfUrl}#toolbar=0&navpanes=0&view=FitH`;
+        pdf.querySelector('a').href = pdfUrl;
+
+        // Zoom resizes the page instead of using a CSS transform, so a zoomed
+        // page stays sharp and both of its edges can be scrolled to.
+        const page = modal.querySelector('[data-proof-page]');
+        const level = modal.querySelector('[data-proof-level]');
+        let zoom = 100;
+        const applyZoom = () => {
+            page.style.width = `${zoom}%`;
+            page.style.maxWidth = `${zoom * 8}px`;
+            level.textContent = `${zoom}%`;
+        };
+        applyZoom();
+
+        modal.querySelectorAll('[data-proof-zoom]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                zoom = Math.min(200, Math.max(50, zoom + Number(btn.dataset.proofZoom)));
+                applyZoom();
+            });
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target.closest('[data-proof-close]')) {
+                modal.classList.add('hidden');
+            }
+        });
+
+        (document.querySelector('#root > div') || document.body).appendChild(modal);
+        return modal;
+    };
+
+    document.querySelectorAll('a[data-proof-project]').forEach(link => {
+        let modal;
+        link.addEventListener('click', (e) => {
+            // Leave "open in new tab" clicks to the browser.
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            modal = modal || buildProofModal(link.href, link.dataset.proofProject);
+            modal.classList.remove('hidden');
+        });
+    });
 });
