@@ -37,5 +37,5 @@
 <text x="240" y="533" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#141414">The visitor sees the pieces</text>
 <text x="240" y="554" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" fill="#4a4a4a">Standalone, in a gallery section, or on a collection wall</text>
 <text x="240" y="582" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#141414">The loop runs until a piece is right: prompt, generate, review, refine.</text>
-<text x="240" y="604" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#141414">Built with TypeScript and React, served by Replit as static files.</text>
+<text x="240" y="604" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#141414">The live site runs PHP. Each piece runs in the visitor's browser.</text>
 </svg>
