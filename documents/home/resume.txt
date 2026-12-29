@@ -1,39 +1,73 @@
-Christopher Fornesa ("Chris") - Data & Analytics Professional
-Location: Sugar Land, TX
-Contact: (281) 400-1920, linkedin.com/in/cfornesa
-
-Education:
-- MS Data Science (BU, Dec 2025, 4.0)
-- BA Liberal Studies (UH, 2018, 4.0)
-- AA Liberal Arts (HCC, 2015, 3.949)
-
-Experience:
-- Learning Facilitator, Boston University · Faculty of Computing & Data Sciences (2026–Present)
-  - Main academic touchpoint for students in the MS in Data Science & AI program; graded 400+ students across 2 courses, with detailed feedback against faculty rubrics.
-  - Course delivery, office hours, and discussion support.
-- 5 years at Chevron:
-  - Mobile Data SME (2024-2025)
-  - IT Analyst (2020-2024)
-  - Network BI Analyst (2020)
-
-Skills:
-In Progress: Microsoft Go-To-Market Strategy Professional Certificate; IBM Full-Stack JavaScript Developer Professional Certificate; IBM AI Product Manager Professional Certificate; IBM Digital Marketing and Growth Hacking with GenAI Professional Certificate.
-- Python/Pandas/NumPy
-- R
-- SQL
-- Azure
-- Power BI
-- SharePoint
-
-Projects:
-- AugmentrART: A live interactive AI art platform on Replit with Postgres and Clerk, built around human creative control and data sovereignty. Slices 1 to 12 are complete and live, and Slice 13 is in progress. AI creation is live under set limits. Subscriptions are designed as Free, $5, and $10 tiers, with the $15 tier designed and not launched.
-- My Own Making: A weekly tool that gives a founder problems matched to their specific mix, drawn from real events, each with a first move that takes under two hours. A staged AI pipeline turns a founder's context into a saved set of problems, directions, and deliverables with sources. Its bring-your-own-key build is ruled in shape and parked, and has not been built.
-- Augment Humankind: Creative AI pieces and experiments on augmenting human creativity with AI. The augment-humankind-react-node repository is public, and the live site matches the public code.
-- Draftline: The resume and cover letter tailoring tool is live at draftline.cfornesa.com and uses bring-your-own-key. Its output-trust fixes are complete and deployed.
-- Justice Data Viz: In build with six exhibits planned. Slices 0 to 6 of the new build are complete, and the justicedataviz repository is public.
-- AI Resume Agent
-- Hate Speech Detection
-- Algorithmic Bias Policy
+CHRISTOPHER FORNESA
+Sugar Land, TX | cfornesa.com | linkedin.com/in/cfornesa | github.com/cfornesa
+US Citizen
+Applied AI Engineer — Data, BI, and Production AI Applications
+PROFESSIONAL SUMMARY
+Data and AI professional with enterprise data work at Chevron (2020–2025) and 4 AI applications live in
+production, plus 1 live local tool. I run the full loop: discovery with stakeholders, scoping, prototype,
+production rollout, and verification with tests and evals. Core stack: Python, SQL, TypeScript, LLM APIs,
+Postgres.
+SKILLS
+Applied AI: LLM APIs, prompt design, retrieval-augmented generation (RAG), used in the chatbots on
+my portfolio site, model output checks, evals, rapid prototyping, production deployment — proof: 4 live
+applications and 1 live local tool, see Selected Work
+Data and BI: Python, SQL, R, data modeling, data quality checks — proof: 50+ Power BI dashboards at
+Chevron
+Platforms and tools: Power BI, Azure, SharePoint, Copilot Studio, Postgres, PHP, Git, APIs
+Stakeholder work: Requirements discovery, metric definitions, plain-language findings for non-technical audiences
+Coursework only: PyTorch, TensorFlow
+SELECTED WORK
+Method, the same for every project below: I set the design and the acceptance checks. AI coding tools
+draft the code under my direction. I review, test, and verify each change before it ships.
+AugmentrART — augmentrart.com — Live interactive AI art platform (TypeScript, Postgres). Designed,
+directed, and verified across 16 completed build cycles, each closed only after its full checks passed.
+Subscriptions live. CI runs the full test suite and type check on every push and pull request (GitHub
+Actions).
+My Own Making — myownmaking.com — Weekly founder problem-discovery tool. Staged LLM
+pipeline over real news sources. Each stage checks the prior stage against a source.
+Draftline — draftline.cfornesa.com — Live resume and cover letter tailoring tool. Bring-your-own-key:
+runs on the user's own LLM API key. Drafts are checked against the source resume. A fact that is not in
+the source is rejected.
+Augment Humankind — augmenthumankind.com — Live creative AI piece platform. PHP in
+production. Human as author, AI as instrument.
+Slop Resurrector — Public repo — Local tool that aligns a vibe-coded codebase with its owner's intent.
+Release gate passed Dec 25, 2026: the full test suite and both audits must pass before a version ships.
+Test suite: 243 tests at last merge (Dec 29, 2026). CI runs the suite on every push and pull request
+(GitHub Actions).
+Justice Data Viz — justicedataviz.com — Six-exhibit interactive data visualization build. In progress.
+Status line only. No result claimed.
+PROFESSIONAL EXPERIENCE
+Learning Facilitator — Boston University, Faculty of Computing & Data Sciences — 2026 – Present —
+Remote
+Graded 400+ students across 2 courses in the MS in Data Science & AI program, with detailed feedback
+against faculty rubrics.
+Mobile Data SME — Chevron, Houston, TX — May 2024 – July 2025
+Built an internal chatbot in Copilot Studio that served 50+ mobile administrators, using enterprise
+mobility data.
+Built a public internal chatbot in Copilot Studio, with potential reach of up to 30,000+ mobile users
+(2025 figure, potential reach).
+IT Analyst / Network BI Analyst — Chevron, Houston, TX — Dec 2020 – Apr 2024
+Built 50+ Power BI dashboards and the data models behind them, used across decision-making work,
+including the analysis that identified the personnel who needed elevated GETS/WPS (Government
+Emergency Telecommunications Service / Wireless Priority Service) status on their mobile lines, the first
+points of contact at each refinery and other critical supply chain checkpoints, for hurricane and
+emergency readiness.
+Led a SharePoint overhaul for a team of 200+ people, reorganizing and cleaning up the Network
+Product Line's telecom networking device records.
+Prepared and analyzed data with SQL, Python, R, and Azure from multiple source systems, and checked
+data for errors and gaps before sharing results.
+EDUCATION
+MS, Data Science — Boston University — Dec 2025 — GPA 4.0
+MS, Software Engineering (AI track) — Western Governors University — In progress. Completed:
+D777 (Excellence Award), D779, D486.
+BA, Liberal Studies — University of Houston — May 2018 — GPA 4.0. Minors: Business Foundations,
+Political Science, Studio Art.
+CERTIFICATIONS
+IBM AI Developer
+Google AI
+Google Business Intelligence
+Google Advanced Data Analytics
+Google Data Analytics
 
 Voice Guidelines:
 - Chris (Data & Analytics SME): Friendly, professional, first-person voice. Answers about background, skills, and experience.
