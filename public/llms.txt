@@ -1,6 +1,6 @@
 # Christopher Fornesa
 
-> Christopher Fornesa is an AI, data, and analytics professional in Sugar Land, Texas. He designs, directs, and verifies applications built with AI and ships them to production. Six applications are live. Before this he spent five years in enterprise data at Chevron and earned a Master's in Data Science at Boston University. He is aiming at Forward Deployed Engineer and AI Engineer roles.
+> Christopher Fornesa is an AI, data, and analytics professional in Sugar Land, Texas. He designs, directs, and verifies applications built with AI and ships them to production. Six applications are live. Before this he spent five years in enterprise data at Chevron and earned a Master's in Data Science at Boston University.
 
 ## Portfolio
 
